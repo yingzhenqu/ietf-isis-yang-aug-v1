@@ -78,7 +78,7 @@ module ietf-isis-link-attr {
      described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
      they appear in all capitals, as shown here.";
 
-  revision 2026-07-11 {
+  revision 2026-12-06 {
     description
       "Initial version";
     reference
@@ -95,19 +95,19 @@ module ietf-isis-link-attr {
            advertisement. Legacy advertisements will be
            used for the application.";
       }
-      enum app-specific {
-        value 1;
-        description
-          "Application-specific advertisements are sent
-           and used with L-flag clear.";
-      }
       enum transition {
-        value 2;
+        value 1;
         description
           "Send both application-specific and legacy
            advertisements. Either application-specific or
            legacy attribute advertisements can be used
            by the application.";
+      }
+      enum app-specific {
+        value 2;
+        description
+          "Application-specific advertisements are sent
+           and used with L-flag clear.";
       }
     }
     default "legacy";
@@ -347,9 +347,7 @@ module ietf-isis-link-attr {
   augment "/rt:routing/"
         + "rt:control-plane-protocols/rt:control-plane-protocol"
         + "/isis:isis" {
-    when "derived-from-or-self(/rt:routing"
-       + "/rt:control-plane-protocols"
-       + "/rt:control-plane-protocol/rt:type, 'isis:isis')" {
+    when "derived-from-or-self(../rt:type, 'isis:isis')" {
       description
         "This augments the IS-IS routing protocol when used";
     }
@@ -372,7 +370,7 @@ module ietf-isis-link-attr {
         leaf lfa-advertise {
           type attr-advertise-mode;
           description
-            "Advertisement for Link Free Alternates (LFA). ASLA
+            "Advertisement for Loop-Free Alternates (LFA). ASLA
              advertisements will be advertised and used if
              specified.";
           reference
@@ -394,7 +392,7 @@ module ietf-isis-link-attr {
             enum asla-legacy {
               value 0;
               description
-                "The L-flag is set in the ALSA advertisement, and
+                "The L-flag is set in the ASLA advertisement, and
                  legacy advertisements are used for the
                  application.";
             }
@@ -423,9 +421,7 @@ module ietf-isis-link-attr {
   augment "/rt:routing/"
         + "rt:control-plane-protocols/rt:control-plane-protocol"
         + "/isis:isis/isis:interfaces/isis:interface" {
-    when "derived-from-or-self(/rt:routing"
-       + "/rt:control-plane-protocols"
-       + "/rt:control-plane-protocol/rt:type, 'isis:isis')" {
+    when "derived-from-or-self(../../../rt:type, 'isis:isis')" {
       description
         "This augments the IS-IS routing protocol when used.";
     }
@@ -480,32 +476,32 @@ module ietf-isis-link-attr {
         + "/isis:isis/isis:database/isis:levels/isis:lsp"
         + "/isis:extended-is-neighbor/isis:neighbor"
         + "/isis:instances/isis:instance" {
-    when "derived-from-or-self(/rt:routing"
-       + "/rt:control-plane-protocols"
-       + "/rt:control-plane-protocol/rt:type, 'isis:isis')" {
+    when "derived-from-or-self(../../../../../../../../rt:type, "
+       + "'isis:isis')" {
       description
         "This augments the IS-IS routing protocol when used";
     }
     description
-      "This augments the IS-IS protocol LSDB TLV22.";
+      "This augments the IS-IS protocol LSDB TLV22.  The ASLA
+       sub-TLV may also be advertised in TLVs 23, 25, 141, and 223,
+       which are not modeled in RFC 9130.";
     uses application-specific-link-attributes-sub-tlv;
   }
 
-  /* TLV 223 */
+  /* TLV 222 */
 
   augment "/rt:routing/"
         + "rt:control-plane-protocols/rt:control-plane-protocol"
         + "/isis:isis/isis:database/isis:levels/isis:lsp"
         + "/isis:mt-is-neighbor/isis:neighbor"
         + "/isis:instances/isis:instance" {
-    when "derived-from-or-self(/rt:routing"
-       + "/rt:control-plane-protocols"
-       + "/rt:control-plane-protocol/rt:type, 'isis:isis')" {
+    when "derived-from-or-self(../../../../../../../../rt:type, "
+       + "'isis:isis')" {
       description
         "This augments the IS-IS routing protocol when used";
     }
     description
-      "This augments the IS-IS protocol LSDB TLV223.";
+      "This augments the IS-IS protocol LSDB TLV222.";
     uses application-specific-link-attributes-sub-tlv;
   }
 
@@ -514,9 +510,7 @@ module ietf-isis-link-attr {
   augment "/rt:routing/"
         + "rt:control-plane-protocols/rt:control-plane-protocol"
         + "/isis:isis/isis:database/isis:levels/isis:lsp" {
-    when "derived-from-or-self(/rt:routing"
-       + "/rt:control-plane-protocols"
-       + "/rt:control-plane-protocol/rt:type, 'isis:isis')" {
+    when "derived-from-or-self(../../../../rt:type, 'isis:isis')" {
       description
         "This augments the IS-IS routing protocol when used";
     }
